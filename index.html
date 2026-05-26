@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>هيئة الإعلام والبث | SMA</title>
+    <style>
+        /* إضافة حركة الخلفية */
+        body { 
+            background-color: #e3d3c2; 
+            font-family: sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            color: #2c3e50;
+            animation: fadeInBody 1s ease-in;
+        }
+
+        /* حاوية الموقع مع حركة ظهور */
+        .box { 
+            background: white; 
+            max-width: 500px; 
+            margin: 50px auto; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        /* حركة الشعار */
+        img { 
+            width: 150px; 
+            border-radius: 50%; 
+            border: 3px solid #b8860b; 
+            margin-bottom: 20px;
+            transition: transform 0.5s;
+        }
+        img:hover { transform: rotate(360deg); }
+
+        .text-box { background: #f9f4ef; padding: 15px; border-radius: 10px; margin: 20px 0; font-weight: bold; border-right: 5px solid #2c3e50; }
+
+        /* حركة الأزرار */
+        button { 
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            margin: 10px 0; 
+            border: none; 
+            border-radius: 8px; 
+            background: #2c3e50; 
+            color: white; 
+            font-size: 16px; 
+            cursor: pointer; 
+            transition: 0.4s; 
+        }
+        button:hover { background: #b8860b; transform: scale(1.05); }
+
+        /* تعريف الحركات */
+        @keyframes fadeInBody { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <img src="https://i.ibb.co/wJv0qQj/13810.png" alt="SMA Logo">
+    <h1>هيئة الإعلام والبث - SMA</h1>
+    
+    <div class="text-box">
+        هيئة الإعلام والبث هي هيئة لنقل الأخبار والأحداث الرسمية ويتم نشرها للجميع لكي يصل للجميع الخبر والحدث.
+    </div>
+
+    <button onclick="sendDiscord('إضافة إعلان')">إضافة إعلان</button>
+    <button onclick="sendDiscord('إنشاء مقابلة')">إنشاء مقابلة</button>
+    <button onclick="sendDiscord('طلب نداء')">طلب نداء للهيئة</button>
+</div>
+
+<script>
+    function sendDiscord(type) {
+        const webhook = "https://discord.com/api/webhooks/1508666318641954997/UYfxIfnMhcDeKCaMu-84p1r4CYm3yCpoulknYmv-zxuNtu6Z-DncKO892Y7z1wkoL2uV";
+        
+        let name = prompt("أدخل اسمك في ديسكورد:");
+        if (!name) return;
+        
+        let desc = prompt("أدخل الوصف أو تفاصيل الطلب:");
+        if (!desc) return;
+
+        fetch(webhook, {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                content: "@here **طلب جديد إلى هيئة الإعلام والبث:**\nنوع الطلب: " + type + "\nاسم العضو: " + name + "\nالتفاصيل: " + desc
+            })
+        }).then(() => alert("تم الإرسال بنجاح!"));
+    }
+</script>
+
+</body>
+</html>
